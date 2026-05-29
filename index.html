@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chima Onochie — Software Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#080b0f;
+  --bg2:#0d1117;
+  --bg3:#111820;
+  --accent:#00e5a0;
+  --accent2:#0062ff;
+  --text:#f0f4f8;
+  --muted:#6b7b8d;
+  --border:#1e2a35;
+  --card:#0d1520;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;
+  background:rgba(8,11,15,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:1.1rem;
+  color:var(--accent);letter-spacing:-0.02em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--muted);font-size:0.875rem;text-decoration:none;
+  letter-spacing:0.05em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{
+  background:var(--accent);color:#000;
+  padding:0.5rem 1.25rem;border-radius:4px;
+  font-size:0.8rem;font-weight:500;text-decoration:none;
+  letter-spacing:0.05em;text-transform:uppercase;
+  transition:opacity 0.2s;
+}
+.nav-cta:hover{opacity:0.85;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 3rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:0.4;
+}
+.hero-glow{
+  position:absolute;top:-200px;left:-200px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,160,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-300px;right:-100px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,98,255,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:900px;}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.2);
+  color:var(--accent);font-family:'DM Mono',monospace;
+  font-size:0.75rem;padding:0.35rem 0.85rem;border-radius:2px;
+  margin-bottom:1.5rem;letter-spacing:0.08em;
+}
+.hero-tag::before{content:'>';margin-right:0.25rem;}
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:800;line-height:0.95;
+  letter-spacing:-0.04em;
+  margin-bottom:1.5rem;
+}
+h1 .line2{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(240,244,248,0.3);
+}
+h1 .accent{color:var(--accent);}
+.hero-sub{
+  font-size:1.1rem;color:var(--muted);
+  max-width:560px;margin-bottom:2.5rem;
+  font-weight:300;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--accent);color:#000;
+  padding:0.85rem 2rem;border-radius:4px;
+  font-weight:500;text-decoration:none;font-size:0.9rem;
+  transition:transform 0.2s,opacity 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-primary:hover{transform:translateY(-2px);opacity:0.9;}
+.btn-secondary{
+  border:1px solid var(--border);color:var(--text);
+  padding:0.85rem 2rem;border-radius:4px;
+  font-weight:300;text-decoration:none;font-size:0.9rem;
+  transition:border-color 0.2s,transform 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-secondary:hover{border-color:var(--accent);transform:translateY(-2px);}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:3rem;
+  font-family:'DM Mono',monospace;font-size:0.7rem;
+  color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.hero-scroll::after{
+  content:'';display:block;width:40px;height:1px;background:var(--muted);
+}
+
+/* SECTIONS */
+section{padding:6rem 3rem;}
+.section-label{
+  font-family:'DM Mono',monospace;font-size:0.72rem;
+  color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;
+  margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;
+}
+.section-label::before{content:'//'; color:var(--muted);}
+h2{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.03em;
+  margin-bottom:3rem;line-height:1.1;
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{color:var(--muted);font-weight:300;margin-bottom:1rem;font-size:1.05rem;}
+.about-text p strong{color:var(--text);font-weight:500;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1.25rem 1.5rem;
+}
+.stat-num{
+  font-family:'Syne',sans-serif;font-size:2.2rem;
+  font-weight:800;color:var(--accent);letter-spacing:-0.03em;
+}
+.stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.25rem;}
+
+/* SKILLS */
+.skills-bg{background:var(--bg2);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.skill-category{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1.5rem;
+  border-top:2px solid var(--accent);
+}
+.skill-cat-title{
+  font-family:'Syne',sans-serif;font-weight:600;
+  font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--text);margin-bottom:1rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.skill-tag{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  color:var(--muted);font-family:'DM Mono',monospace;
+  font-size:0.72rem;padding:0.3rem 0.7rem;border-radius:3px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent);}
+
+/* EXPERIENCE */
+.exp-timeline{max-width:800px;}
+.exp-item{
+  display:grid;grid-template-columns:140px 1fr;
+  gap:2rem;margin-bottom:3rem;position:relative;
+}
+.exp-item::before{
+  content:'';position:absolute;
+  left:139px;top:8px;bottom:-3rem;width:1px;
+  background:var(--border);
+}
+.exp-item:last-child::before{display:none;}
+.exp-date{
+  font-family:'DM Mono',monospace;font-size:0.72rem;
+  color:var(--muted);padding-top:0.2rem;text-align:right;
+  letter-spacing:0.04em;line-height:1.5;
+}
+.exp-dot{
+  position:absolute;left:130px;top:6px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;
+}
+.exp-dot::after{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+}
+.exp-content{}
+.exp-role{
+  font-family:'Syne',sans-serif;font-weight:600;
+  font-size:1.05rem;margin-bottom:0.15rem;
+}
+.exp-company{
+  color:var(--accent);font-size:0.85rem;
+  font-family:'DM Mono',monospace;margin-bottom:0.85rem;
+}
+.exp-bullets{list-style:none;padding:0;}
+.exp-bullets li{
+  color:var(--muted);font-size:0.9rem;font-weight:300;
+  padding:0.3rem 0 0.3rem 1.25rem;position:relative;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.exp-bullets li::before{
+  content:'—';position:absolute;left:0;
+  color:var(--accent);font-size:0.75rem;top:0.4rem;
+}
+
+/* PROJECTS */
+.projects-bg{background:var(--bg2);}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;}
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:1.75rem;
+  transition:border-color 0.25s,transform 0.25s;
+  display:flex;flex-direction:column;
+}
+.project-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+.project-num{
+  font-family:'DM Mono',monospace;font-size:0.7rem;
+  color:var(--muted);margin-bottom:0.75rem;letter-spacing:0.08em;
+}
+.project-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.15rem;margin-bottom:0.75rem;letter-spacing:-0.02em;
+}
+.project-desc{
+  color:var(--muted);font-size:0.875rem;
+  font-weight:300;margin-bottom:1.25rem;flex:1;
+  line-height:1.65;
+}
+.project-stack{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.25rem;}
+.stack-tag{
+  background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.15);
+  color:var(--accent);font-family:'DM Mono',monospace;
+  font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:2px;
+  letter-spacing:0.04em;
+}
+.project-link{
+  font-family:'DM Mono',monospace;font-size:0.72rem;
+  color:var(--muted);text-decoration:none;letter-spacing:0.06em;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:0.4rem;
+  transition:color 0.2s;
+}
+.project-link:hover{color:var(--accent);}
+.project-link::after{content:'↗';}
+
+/* CONTACT */
+.contact-inner{
+  max-width:700px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:3rem;
+  border-top:2px solid var(--accent);
+}
+.contact-inner h3{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:1.75rem;letter-spacing:-0.03em;margin-bottom:0.75rem;
+}
+.contact-inner p{color:var(--muted);font-weight:300;margin-bottom:2rem;}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem;}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;
+  color:var(--muted);text-decoration:none;font-size:0.95rem;
+  padding:0.75rem 1rem;border-radius:4px;
+  border:1px solid transparent;
+  transition:border-color 0.2s,color 0.2s,background 0.2s;
+}
+.contact-link:hover{
+  border-color:var(--border);
+  background:rgba(255,255,255,0.02);
+  color:var(--text);
+}
+.contact-link .link-label{
+  font-family:'DM Mono',monospace;font-size:0.7rem;
+  color:var(--accent);text-transform:uppercase;
+  letter-spacing:0.08em;min-width:60px;
+}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer p{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-tag{animation:fadeUp 0.6s ease both;}
+h1{animation:fadeUp 0.6s 0.1s ease both;}
+.hero-sub{animation:fadeUp 0.6s 0.2s ease both;}
+.hero-btns{animation:fadeUp 0.6s 0.3s ease both;}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .hero{padding:7rem 1.5rem 4rem;}
+  section{padding:4rem 1.5rem;}
+  .about-grid{grid-template-columns:1fr;}
+  .exp-item{grid-template-columns:1fr;gap:0.5rem;}
+  .exp-item::before{display:none;}
+  .exp-dot{display:none;}
+  .exp-date{text-align:left;}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">C.O.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:chimaonochie99@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Summer 2026 Internships</div>
+    <h1>
+      Chima<br>
+      <span class="line2">Onochie</span><span class="accent">.</span>
+    </h1>
+    <p class="hero-sub">
+      Full-stack &amp; AI engineer building production-grade systems — from RAG pipelines and LLM inference to cross-platform mobile UIs. Two internship cycles shipping real features at scale.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Building the<br>future of AI.</h2>
+      <p>I'm a <strong>Computer Science student at the University of Arkansas</strong> (GPA 3.8) with hands-on experience shipping AI-powered features in production — not just coursework.</p>
+      <p>At Crafter AI I've worn multiple hats: architecting <strong>RAG pipelines</strong>, building <strong>NestJS backend APIs</strong> at sub-200ms P99 latency, crafting <strong>React &amp; React Native UIs</strong>, and integrating LLMs end-to-end. I care deeply about writing code that actually ships and scales.</p>
+      <p>Outside engineering, I serve as <strong>VP of the African Students Association</strong> and am an active ColorStack member — because building community matters as much as building software.</p>
+    </div>
+    <div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">3.8</div>
+          <div class="stat-label">GPA · University of Arkansas</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2×</div>
+          <div class="stat-label">Software Engineering Internships</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">~35%</div>
+          <div class="stat-label">Hallucination reduction via RAG</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">25%</div>
+          <div class="stat-label">User engagement lift — AI chatbot</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-bg" id="skills">
+  <div style="padding:0 0;max-width:1200px;margin:0 auto;">
+    <div class="section-label">Technical Skills</div>
+    <h2>The full stack,<br>front to back.</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">C++</span>
+          <span class="skill-tag">Java</span><span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Backend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Node.js</span><span class="skill-tag">NestJS</span>
+          <span class="skill-tag">REST APIs</span><span class="skill-tag">JWT / OAuth</span>
+          <span class="skill-tag">Webhooks</span><span class="skill-tag">Async Processing</span>
+          <span class="skill-tag">Stripe API</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Frontend &amp; Mobile</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span><span class="skill-tag">Next.js</span>
+          <span class="skill-tag">React Native</span><span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">NativeWind</span><span class="skill-tag">Expo</span>
+          <span class="skill-tag">Accessibility (a11y)</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">AI / ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LLMs</span><span class="skill-tag">RAG Pipelines</span>
+          <span class="skill-tag">Prompt Engineering</span><span class="skill-tag">Embeddings</span>
+          <span class="skill-tag">Vector Stores</span><span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">Semantic Search</span><span class="skill-tag">LangChain</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span><span class="skill-tag">Vector DBs</span>
+          <span class="skill-tag">Query Optimization</span><span class="skill-tag">Indexing</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git / GitHub</span><span class="skill-tag">Figma</span>
+          <span class="skill-tag">Postman</span><span class="skill-tag">Jira</span>
+          <span class="skill-tag">Xcode Simulator</span><span class="skill-tag">Android Studio</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Where I've<br>shipped product.</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-date">Jun 2025<br>Present</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-role">Software Engineering Intern</div>
+        <div class="exp-company">Crafter AI — Full-Stack &amp; AI</div>
+        <ul class="exp-bullets">
+          <li>Architected RESTful APIs with NestJS serving LLM inference at sub-200ms P99 latency via async processing and Redis-style caching.</li>
+          <li>Designed &amp; deployed a production RAG pipeline — embedding generation, vector store indexing, retrieval logic — reducing hallucination rates by ~35%.</li>
+          <li>Built AI chatbot UI with real-time streaming responses in React &amp; React Native, driving a 25% lift in user engagement.</li>
+          <li>Implemented JWT multi-tenant auth middleware and secure Stripe billing APIs with full webhook lifecycle management.</li>
+          <li>Engineered cross-platform component system (Tailwind + NativeWind) cutting cross-device layout inconsistencies by 40%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jun 2024<br>Aug 2024</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-role">Software Engineering Intern</div>
+        <div class="exp-company">Crafter AI — Frontend &amp; Backend</div>
+        <ul class="exp-bullets">
+          <li>Built &amp; standardized a reusable React + Tailwind UI component library, reducing front-end redundancy by 30%.</li>
+          <li>Implemented RBAC with JWTs enabling dynamic permission scoping across user roles and dashboard views.</li>
+          <li>Integrated OpenAI API powering early chatbot and task automation features — establishing the AI-first product foundation.</li>
+          <li>Created Auth &amp; Dashboard layout templates, reducing feature setup time by 30% for new engineers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jan 2024<br>May 2024</div>
+      <div class="exp-dot"></div>
+      <div class="exp-content">
+        <div class="exp-role">CS &amp; Mathematics Tutor</div>
+        <div class="exp-company">University of Central Arkansas</div>
+        <ul class="exp-bullets">
+          <li>Tutored 25+ undergraduates in Python, C++, and algorithms — contributing to an average 18% grade improvement.</li>
+          <li>Built automated scheduling &amp; tracking workflows via Notion and Google Calendar APIs, increasing study consistency by 40%.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects-bg" id="projects">
+  <div class="section-label">Projects</div>
+  <h2>Things I've<br>actually built.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">AI Project Management Platform</div>
+      <p class="project-desc">Led frontend architecture for a 5-person team building a production AI platform for project management. Integrated OpenAI + Jira APIs to automate task creation — cutting manual input by 60% and driving enterprise adoption.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">Node.js</span>
+        <span class="stack-tag">OpenAI API</span><span class="stack-tag">Jira API</span>
+        <span class="stack-tag">JWT</span><span class="stack-tag">Tailwind</span>
+      </div>
+      <a href="https://github.com/conochie" class="project-link">View on GitHub</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">AI-Powered Movie Recommendation Engine</div>
+      <p class="project-desc">Full-stack system with a normalized MySQL schema across 50K+ records, RESTful Node.js API, and a semantic RAG-based Q&A layer using OpenAI embeddings and cosine similarity search at sub-300ms latency.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span><span class="stack-tag">Node.js</span>
+        <span class="stack-tag">React Native</span><span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">OpenAI API</span><span class="stack-tag">RAG</span>
+      </div>
+      <a href="https://github.com/conochie" class="project-link">View on GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-inner">
+    <h3>Let's build<br>something real.</h3>
+    <p>Open to Summer 2026 internship opportunities in AI/ML, full-stack, and mobile engineering. Let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:chimaonochie99@gmail.com" class="contact-link">
+        <span class="link-label">Email</span>
+        chimaonochie99@gmail.com
+      </a>
+      <a href="https://github.com/conochie" class="contact-link" target="_blank" rel="noopener">
+        <span class="link-label">GitHub</span>
+        github.com/conochie
+      </a>
+      <a href="tel:5012906481" class="contact-link">
+        <span class="link-label">Phone</span>
+        501-290-6481
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Chima Onochie</p>
+  <p>Built from scratch · Deployed on GitHub Pages</p>
+</footer>
+
+</body>
+</html>
